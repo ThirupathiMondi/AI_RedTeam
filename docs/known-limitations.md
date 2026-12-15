@@ -4,7 +4,41 @@
 
 The [risk register](risks.md) assigns ownership and closure evidence. The [stack ADR](adr/ADR-002.md) distinguishes published versions from local tools.
 
-## Repository and environment
+## Day 1 follow-up · 15 December 2026
+
+**Technical baseline verified locally. Human review and environment approval pending.** The [status report](reports/day-1-implementation-status.md) and original log below describe the earlier working tree. The later local commits on `codex/day-01-closeout` supersede their Git and checker findings. Nothing was pushed or merged. D02 has not started.
+
+| Review finding | Action and observed evidence |
+|---|---|
+| Missing Git inputs | `e2bb9ce2cfbba506cb4f57649e7a27571742abf2` preserved the 17 previously untracked documents and utility, including the original report. The source instructions and specification remain unchanged |
+| Unsupported outcomes and missing trace links | `9bedc2015be9270df75a9ce26d4c74197fe5cd97` added per-row minimums, supplemental AT and release-key validation, and [evidence checks](test-matrix.md#execution-evidence) for PASS and FAIL. A digest and reachable commit allow integrity checks. Human review still determines whether the observation supports the outcome |
+| Release checklist and file hygiene | D15 now includes N-08. The extra README heading was removed. Both supplied instruction copies remain byte-checked. LF checkout rules and ignore patterns protect reproducibility and reduce accidental staging. `git check-ignore -v` matched local secrets, builds, raw evidence and backups. Reviewed reports, migrations and lockfiles remain available to Git |
+| Regression proof | On the same current planning inputs, running the new tests against the checker from `e2bb9ce` produced eight failures, including all three reported false acceptances. The corrected checker passed all 14 tests. These include the five prior negative cases and checks for mismatched verdicts, missing artifacts, altered digests, wrong case IDs and unavailable revisions |
+| Independent checkout | A sandboxed local clone initially returned Git exit 128. The approved local-only retry of `git clone --no-local --single-branch --branch codex/day-01-closeout <local-project> <temporary-checkout>` at `9bedc20` succeeded. All 21 files were byte-identical. `git status --porcelain -uall` was empty before and after testing. `git diff --check d6b2a96..HEAD` returned no diagnostics |
+| Verified commands in that clone | Python 3.9.10, `python -B scripts/check_day1_docs.py` returned 0 with 20 FR, 24 AT, 8 supplemental gates, 6 families, 12 threats, 81 local links and 100 hours. `python -B -m unittest discover -s scripts -p "test_day1_docs.py" -v` returned 0 with 14/14 passing. Link counts change when documentation gains references |
+| Product evidence | All 32 product checks remain NOT_RUN. No package acquisition, service installation, build, fixture execution or runtime model call was performed. FR-19 remains partial pending an actual release trail |
+
+### Owner decisions
+
+| When | Decision and recommended disposition | Pending evidence |
+|---|---|---|
+| Day 1 review | Review this branch and confirm the existing synthetic, registered-local-fixture scope and architecture. Keep dispatch disabled until D04 denials pass | Owner review and merge decision. No target approval or permission to begin D02 is implied |
+| Before D02 tooling · R01/R02/R04 | Confirm an approved host and permitted package sources, source/data handling, Docker entitlement and the JDK/npm alignment in [ADR-002](adr/ADR-002.md). Prefer an approved host with more memory if available | Host decision, licensing and policy confirmation. No installation or license acceptance has been made |
+| Before D02 test setup · R03 | Prefer the documented JUnit 5 core and BOM-managed JUnit 6 integration split if the owner approves the exception to SPEC §4. Otherwise keep JUnit 5 in a separate harness against the packaged service | Record the chosen option before adding test dependencies. Prove discovery during D02 |
+| By D03/D04 · R05–R08 | Owner to attest the inventory, isolated provider and catalog. Keep reviewer read-only by default. Approve a separate finding-review grant only if required. Never grant it dispatch | Approved fixtures, signed permission matrix and real network denial evidence |
+| Before D11 · R09 | Keep runtime AI disabled with zero calls and spend until an approved model, license, data policy and budget exist | Provider approval and measured runtime evidence. This does not block documentation review |
+
+Record any decision with its date, approver and scope. No approval was inferred. See the [risk register](risks.md) for the remaining downstream gates.
+
+### Current preflight
+
+Read-only Windows CIM checks found firmware virtualization enabled and a hypervisor present. The CPU query returned false for the SLAT and VM-monitor flags. These observations do not establish a usable container environment. Windows reported 12 logical processors, 7.36 GiB usable RAM, about 0.78 GiB free at sampling and about 19.4 GiB free on C:. The 16 GB figure remains a planning assumption.
+
+`wsl --status` returned 50 and reported WSL absent. Docker Desktop was absent at the usual path. `Get-Command` found no Docker, Compose standalone CLI, Podman, Maven, Ollama or LMS on PATH. Java and javac reported 21.0.12, Node 26.13.1 and npm 9.8.1. The local JDK and npm differ from the proposed pins. No container, identity or model workload has been measured.
+
+## Original Day 1 log · historical snapshot
+
+### Repository and environment
 
 | Command or check | Actual result |
 |---|---|
@@ -17,7 +51,7 @@ The [risk register](risks.md) assigns ownership and closure evidence. The [stack
 | `wsl --status` and `Get-Command docker,mvn,ollama,lms,podman` | WSL reports it is not installed. No listed executable on PATH. Docker Desktop absent at standard path. No project wrapper, approved provider, model budget or confirmed local inference capability. No inference calls made |
 | `Invoke-RestMethod` against public Maven Central POMs, npm manifests and Adoptium release metadata | Sandbox DNS initially failed. Approved read-only queries returned the BOM and package constraints in ADR-002. Official release and license pages reviewed. No dependency installation, executable downloads or project data transfer to registries |
 
-## Validation
+### Validation
 
 The documentation checker reads the specification and planning tables. It does not build, exercise or certify the product. Release evidence and actual test status belong in the [acceptance matrix](test-matrix.md).
 
@@ -30,7 +64,7 @@ The documentation checker reads the specification and planning tables. It does n
 | `git status --short --branch -uall` and `git diff --check` | Branch changed to `thiru` with README commit `d6b2a96`. Tracked diff check returned no errors and excludes untracked files. Other Day 1 files and both supplied documents remain untracked at inspection. Clean reviewed baseline gate OPEN |
 | Application build, AT-01–24, N-01–08, scans and runtime compatibility | NOT_RUN. No application or build manifests yet. The documentation checks above do not satisfy these gates |
 
-## Before Day 2
+### Before Day 2 at the original review
 
 1. Developer reviews D01, confirms the original local-only scope, resolves the working branch and baseline with the human reviewer, and explicitly initiates D02.
 2. Environment owner confirms a suitable local host, resources, WSL2/virtualization, Docker entitlement, approved source and registry rules and private network capability. Verify host requirements before any installation.
