@@ -46,6 +46,15 @@
 | N-07 | Compare manifest and local OpenAPI imports. Reject remote or conflicting entries. Verify denominator, unknowns and exclusions. Keyboard-test sign-in, dashboard, scope, config, approval, progress, findings, evidence, history, comparison, export and settings with loading/empty/error states, labels, focus and destructive-action confirmation. Check every report field below | NOT_RUN |
 | N-08 | Reconcile 20 FR and 24 AT plus all supplemental cases to revisions, evidence, review records and release entries. Require license inventory, migrations, runbook, SBOM, measured outputs, reproducible demonstration, submission and explicit owner sign-off | NOT_RUN |
 
+## Execution evidence
+
+For each PASS or FAIL, add one current row to the table below. Prefix the exact case ID with `E-` (for example `E-AT-01` or `E-N-08`). Use the full lowercase 40-character tested commit from the current branch history. Save the **reviewed, sanitized text summary only** as `docs/reports/results/<case ID>/<commit>.txt` using LF line endings. Record its lowercase SHA-256 over the exact bytes. Include the run details listed above in the summary. Keep secrets, raw logs and live evidence outside Git. Preserve earlier records in history.
+
+| Result ID | Verdict | Commit | Command or steps | Actual observation | Reviewer | SHA-256 |
+|---|---|---|---|---|---|---|
+
+Leave this table empty until there are actual outcomes. NOT_RUN and BLOCKED do not carry execution evidence. Explain blockers in the limitations log. The checker verifies the association, revision and digest. Human review determines whether the result supports the verdict. A successful documentation check is never a product test.
+
 ## Report and demonstration review
 
 Check project, target, local scope, owner approval, run, revision, mode and initial session state. Include finding ID, family, resource policy, applicable standard, hypothesis, approved check/version and fixed method. Include prompt/template/model identifiers, exact sanitized prompt where permitted, AI contribution and fallback state. Show expected and actual facts, evidence ID and hash, local reproduction, confidence, reviewed severity rationale, fixture-limited impact, root cause certainty, recommendation, linked rerun, unknowns, untested items and limitations. Reject unescaped content, broken evidence authorization and security-percentage claims.

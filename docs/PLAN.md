@@ -30,7 +30,7 @@ Each Dxx is a ticket. Dependencies include the preceding daily gate. Additional 
 | D12 | 7 | D11, reviewed projections | frontend sign-in through export, dashboard, settings, history, comparison, linked rerun and backend HTML/JSON | AT-20/24 and N-07 pass including keyboard/error states and report fields. Sprint 3 requires actual AI evidence |
 | D13 | 6 | D12, frozen corpus | Run regression and performance suites, matched benchmark, coverage, threat review, dependency and secret scans, SBOM | AT-18/22, N-01–07 measured, sanitized outputs and prioritized defect register retained. Mark runtime comparison blocked if unavailable |
 | D14 | 7 | D13 defects | Fix P0 defects, scripts for setup, one-command launch, reset, backup/restore, README, runbook, release candidate and rehearsal | AT-21 passes on fresh environment, restored manifests match, defects retested, safety gates green, rehearsal timed |
-| D15 | 5 | D14 candidate, human reviewer | Integration buffer, rerun suite, final submission, demo script, release checklist, review records, handover and separate roadmap | All P0 evidence reconciled, AT-01–24 and N-01–07 passed, no critical/high issues, owner signs release or records INCOMPLETE. Sprint 4 |
+| D15 | 5 | D14 candidate, human reviewer | Integration buffer, rerun suite, final submission, demo script, release checklist, review records, handover and separate roadmap | All P0 evidence reconciled, AT-01–24 and N-01–08 passed, no critical/high issues, owner signs release or records INCOMPLETE. Sprint 4 |
 
 ## Phase gates
 
@@ -47,4 +47,4 @@ P1 after all P0 gates covers optional PDF, additional fixture pairs, visualizati
 
 ## Day 1 closeout
 
-The [observations and validation log](known-limitations.md) records the actual commands, environment and open gates. All implementation evidence is pending. Next ticket is D02 only after developer initiation. No automatic continuation or release approval.
+The [implementation status report](reports/day-1-implementation-status.md) describes the pre-fix working tree. The [observations and validation log](known-limitations.md) records the follow-up and open decisions. The Day 1 work is preserved on the local ticket branch. Human review remains pending. D13 measures N-01–07. D15 also requires N-08, including the release decision. All product evidence is pending. D02 starts only on explicit developer initiation.

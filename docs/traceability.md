@@ -43,3 +43,7 @@ Local N identifiers make SPEC §8 and release exit criteria independently audita
 | N-08 | SDLC trace, challenge submission and release approval | D01 D14 D15 | AT-21 AT-22 AT-24 plus release reconciliation → RN-19 RN-20 |
 
 Threat-specific negative cases are indexed in the [threat model](threat-model.md). For M0–M5 the [fixture contract](fixture-contracts.md) binds a stable control ID to the oracle used by each AT. No standards certification or unmeasured coverage is implied.
+
+## D01 follow-up · FR-19 and N-08
+
+The [checker](../scripts/check_day1_docs.py) keeps minimum per-requirement test links and per-gate acceptance and release references independent of these editable rows. Review changes to those minimums alongside this matrix. Additional valid tests may be assigned without deleting existing coverage. The [regression suite](../scripts/test_day1_docs.py) exercises the Day 1 review cases. The [execution evidence contract](test-matrix.md#execution-evidence) applies to both AT and N results. These engineering checks leave FR-19 partial and N-08 NOT_RUN until the full release trail exists.
