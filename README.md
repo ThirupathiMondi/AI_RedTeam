@@ -15,4 +15,16 @@ AI RedTeam is a planned local security assurance MVP for a synthetic order and a
 | [Risk register](docs/risks.md) · [Day 1 observations](docs/known-limitations.md) | Owner decisions, environment and actual validation |
 
 The root instructions mirror the supplied [docs copy](docs/AGENTS.md). Keep them synchronized. No review or release approval is implied by the presence of these documents.
-"# AI_RedTeam" 
+
+## Verify the Day 1 baseline
+
+From the repository root in a full Git checkout, use Python 3.9 or later. No third-party packages are needed.
+
+```powershell
+git rev-parse HEAD
+git status --short --branch
+python -B scripts/check_day1_docs.py
+python -B -m unittest discover -s scripts -p "test_day1_docs.py" -v
+```
+
+The [original review](docs/reports/day-1-implementation-status.md) describes the earlier snapshot. See the [follow-up and owner decisions](docs/known-limitations.md) for the current handoff. Both commands check documentation only. No product case has run.

@@ -1,0 +1,33 @@
+# Python documentation checks
+__pycache__/
+*.py[cod]
+.venv/
+
+# Developer-local configuration and key material
+.env
+.env.*
+!.env.example
+*.local.properties
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+
+# Local builds, logs and browser artifacts
+target/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Runtime state and raw outputs. Keep reviewed documentation in docs/reports.
+/data/
+/evidence/
+/backups/
+/reports/raw/
+*.dump
+*.backup
