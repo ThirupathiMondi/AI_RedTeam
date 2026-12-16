@@ -1,8 +1,22 @@
 # Day 1 observations and open gates
 
-**15 December 2026 · D01 design review pending · no runtime evidence**
+**16 December 2026 · Day 1 infrastructure follow-up · Windows restart required**
 
 The [risk register](risks.md) assigns ownership and closure evidence. The [stack ADR](adr/ADR-002.md) distinguishes published versions from local tools.
+
+## Windows workstation update · 16 December 2026
+
+This machine-specific check supersedes the earlier missing-tool observations. The project remained at Day 1. No application, fixture or container workload was started.
+
+| Item | Verified result |
+|---|---|
+| WSL | `wsl --install --no-distribution` exited 0. `wsl --version` reported 3.0.5.0. `wsl --status` showed default version 2 and reported that WSL 2 could not yet start. Windows Setup event 13 explicitly requires a reboot to finish enabling Virtual Machine Platform. No Ubuntu distribution was added |
+| Docker | Owner indicated free Desktop eligibility. The first per-user attempt stopped with exit 6 while Virtual Machine Platform was being enabled. After WSL setup the retry exited 0. Desktop 4.103.0.249122 is installed per user with the WSL 2 backend. `docker --version` reported client 29.10.2 and `docker compose version` reported 5.8.1. The local Linux engine pipe check returned exit 1. Server version and container operation remain unverified |
+| Java | Temurin MSI exited 0. Machine JAVA_HOME and PATH now select Eclipse Temurin 21.0.13.1+2. `java --version` and `javac --version` confirmed the runtime and compiler using the saved Windows environment. Oracle JDK 21.0.12 remains installed |
+| Node and npm | Node 26.13.1 already bundled npm 11.20.0. A user-level copy took precedence. After updating that copy, `npm --version`, `npm.cmd --version` and `npx.cmd --version` returned 11.20.0 |
+| Installer checks | Docker and Temurin installer SHA-256 digests matched the official Docker and Adoptium values and both Windows publisher signatures were valid. No Windows restart or license acceptance was performed on the owner's behalf |
+
+**Remaining checks.** Save work and restart Windows. Open Docker Desktop, review the first-launch agreement and wait for the engine to start. In a newly opened PowerShell session run `wsl --status`, `docker version` and `docker info`. Confirm that WSL 2 can start and Docker returns server details. The workstation has 8 GiB installed RAM and about 12.1 GiB free disk after setup. Resource headroom under load remains unknown. This installation does not close the application, isolation or release gates.
 
 ## Day 1 follow-up · 15 December 2026
 
