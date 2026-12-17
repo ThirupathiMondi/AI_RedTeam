@@ -1,10 +1,10 @@
 # AI RedTeam
 
-Day 1 · 17 December 2026 · Administrative review closed. Day 2 has not started.
+Day 1 administrative review closed on 17 December 2026. Day 2 has started with this README update only.
 
 AI RedTeam is a planned local security assurance MVP for a synthetic order and approval application. The demonstration will compare deterministic checks with AI-assisted review and follow one finding through a human-reviewed fix and an independently verified rerun.
 
-**There is no runnable application yet.** No packages, services or fixtures are installed by this repository. Setup and baseline build commands belong to D02. The developer initiates that ticket after reviewing the [open prerequisites](docs/known-limitations.md).
+**There is no runnable application yet.** No packages, services or fixtures are installed by this repository. Setup and baseline build commands remain pending.
 
 | Start here | Use |
 |---|---|
@@ -16,7 +16,14 @@ AI RedTeam is a planned local security assurance MVP for a synthetic order and a
 
 The root instructions mirror the supplied [docs copy](docs/AGENTS.md). Keep them synchronized. No review or release approval is implied by the presence of these documents.
 
-## Verify the Day 1 baseline
+## Day 2 workstation readiness
+
+- **Previously verified tools.** The [16–17 December 2026 workstation notes](docs/known-limitations.md) record Temurin JDK 21.0.13.1+2, Node.js 26.13.1, npm 11.20.0, WSL 3.0.5.0, Docker Server 29.10.2 and Compose 5.8.1. The Docker check confirmed connectivity only.
+- **Capacity.** The owner approved the existing 8 GB workstation. Runtime headroom remains unmeasured.
+- **Test framework.** [ADR-002](docs/adr/ADR-002.md) retains JUnit 5 for core and integration tests. Harness compatibility remains unverified.
+- **Product checks.** All 32 [application checks](docs/test-matrix.md) remain `NOT_RUN` (AT-01–24 and N-01–08).
+
+### Verify documentation only
 
 From the repository root in a full Git checkout, use Python 3.9 or later. No third-party packages are needed.
 
@@ -27,4 +34,4 @@ python -B scripts/check_day1_docs.py
 python -B -m unittest discover -s scripts -p "test_day1_docs.py" -v
 ```
 
-The [original review](docs/reports/day-1-implementation-status.md) describes the earlier snapshot. See the [follow-up and owner decisions](docs/known-limitations.md) for the current handoff. Both commands check documentation only. No product case has run.
+The Git commands identify the checkout. The Python commands check the [Day 1 documentation baseline](docs/reports/day-1-implementation-status.md) and run its 14 regression tests.
