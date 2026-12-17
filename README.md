@@ -1,10 +1,10 @@
 # AI RedTeam
 
-Day 1 administrative review closed on 17 December 2026. Day 2 has started with this README update only.
+Day 1 administrative review closed on 17 December 2026. Day 2 is in progress. The Java build and standalone JUnit 5 baseline are available.
 
 AI RedTeam is a planned local security assurance MVP for a synthetic order and approval application. The demonstration will compare deterministic checks with AI-assisted review and follow one finding through a human-reviewed fix and an independently verified rerun.
 
-**There is no runnable application yet.** No packages, services or fixtures are installed by this repository. Setup and baseline build commands remain pending.
+**There is no runnable application yet.** The build compiles and runs the baseline tests without starting services or producing an application JAR.
 
 | Start here | Use |
 |---|---|
@@ -20,8 +20,19 @@ The root instructions mirror the supplied [docs copy](docs/AGENTS.md). Keep them
 
 - **Previously verified tools.** The [16–17 December 2026 workstation notes](docs/known-limitations.md) record Temurin JDK 21.0.13.1+2, Node.js 26.13.1, npm 11.20.0, WSL 3.0.5.0, Docker Server 29.10.2 and Compose 5.8.1. The Docker check confirmed connectivity only.
 - **Capacity.** The owner approved the existing 8 GB workstation. Runtime headroom remains unmeasured.
-- **Test framework.** [ADR-002](docs/adr/ADR-002.md) retains JUnit 5 for core and integration tests. Harness compatibility remains unverified.
+- **Test framework.** [ADR-002](docs/adr/ADR-002.md) retains JUnit 5. The standalone suite uses Jupiter 5.14.4. Integration compatibility remains unverified.
 - **Product checks.** All 32 [application checks](docs/test-matrix.md) remain `NOT_RUN` (AT-01–24 and N-01–08).
+
+### Verify the Java build
+
+Use a Java 21 JDK from the repository root. The verified JDK is Temurin 21.0.13.1+2. The first build downloads Maven 3.9.16 through Wrapper 3.3.4 and resolves the pinned build plugins and test dependencies from Maven Central. No global Maven installation is required.
+
+```powershell
+.\mvnw.cmd -B -ntp -C clean verify
+.\mvnw.cmd -o -B -ntp -C clean verify
+```
+
+The second command repeats the build offline using the populated cache. Expect three passing tests for the Java runtime, compiled bytecode and standalone Jupiter classpath. Surefire reports are under `backend/target/surefire-reports/`. Zero discovered tests fail the build. See the [measured results](docs/known-limitations.md#day-2-java-build-baseline).
 
 ### Verify documentation only
 

@@ -2,7 +2,7 @@
 
 [Baseline](SPEC.md) §§1–12 · [Backlog](PLAN.md) · [Verification procedures](test-matrix.md) · 2026-12-15
 
-All twenty requirements are P0. **Every row is planned, implementation unverified, tests NOT_RUN.** Evidence entries describe what to collect. The release key is a reserved entry in the D15 release notes, never a claim of completion. For each ticket append the actual revision, command, result, sanitized artifact reference and review decision to its release key. Missing evidence keeps the gate open.
+All twenty requirements are P0. **All application checks remain NOT_RUN.** Evidence entries describe what to collect. The release key is a reserved entry in the D15 release notes, never a claim of completion. For each ticket append the actual revision, command, result, sanitized artifact reference and review decision to its release key. Missing evidence keeps the gate open.
 
 | ID | Required behavior and boundary | Tickets | Tests | Required evidence → release key |
 |---|---|---|---|---|
@@ -51,3 +51,7 @@ The [checker](../scripts/check_day1_docs.py) keeps minimum per-requirement test 
 16 December 2026 · FR-16 and FR-19. The [workstation record](known-limitations.md#windows-workstation-update--16-december-2026) covers host prerequisites only. The engine check awaits a restart. AT-21, N-01, N-05 and N-08 remain NOT_RUN.
 
 17 December 2026 · FR-16 and FR-19. The [workstation follow-up](known-limitations.md) confirmed Docker connectivity. The [Day 1 sign-off](reports/day-1-implementation-status.md) closes the administrative review only. FR-19 remains partial and all 32 application checks remain NOT_RUN, including N-08.
+
+## D02 Java build · FR-16, FR-18 and N-05
+
+17 December 2026 · The [Maven parent](../pom.xml) enforces Java 21 and Maven 3.9.16. The [backend module](../backend/pom.xml) has test dependencies only. [BuildBaselineTest](../backend/src/test/java/local/airedteam/BuildBaselineTest.java) verifies the runtime, class file version and standalone Jupiter classpath. The [build results](known-limitations.md#day-2-java-build-baseline) support repeatability and test discovery. Product readiness, architecture enforcement, coverage and review evidence remain outstanding for RN-16 and RN-18.

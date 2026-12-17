@@ -1,4 +1,25 @@
-# Day 1 observations and open gates
+# Observations and open gates
+
+## Day 2 Java build baseline
+
+17 December 2026 · Windows, Temurin 21.0.13.1+2, working tree based on `23b3c70`. Only the parent and test-only backend module participated. No production code, services or containers ran.
+
+| Command from repository root | Observed result |
+|---|---|
+| `.\mvnw.cmd -v` | Maven 3.9.16, Java 21.0.13.1 |
+| `.\mvnw.cmd -B -ntp -C clean verify` | Initial build passed 3/3. Maven warned about an empty JAR. The backend now skips empty packaging |
+| `.\mvnw.cmd -B -ntp -C org.apache.maven.plugins:maven-dependency-plugin:3.9.0:tree` | Test scope only. Jupiter aggregate, API, params and engine 5.14.4, Platform commons and engine 1.14.4, OpenTest4J 1.3.0 and API Guardian 1.1.2 |
+| `.\mvnw.cmd -o -B -ntp "-Dsurefire.excludes=**/*Test.java" clean test` | Expected exit 1. Surefire 3.5.4 rejected empty discovery with “No tests were executed!” |
+| `.\mvnw.cmd -o -B -ntp "-Dmaven.compiler.release=17" clean test` | Expected exit 1. One test rejected class file major 61 instead of 65 on JDK 21 |
+| `.\mvnw.cmd -o -B -ntp -C clean verify` | Three successful runs with the final build configuration, including the rerun after the release mismatch. Each ran 3 tests with 0 failures, errors or skips. No empty JAR was produced |
+
+**Provenance.** Maven Central’s SHA-512 matched the Maven 3.9.16 ZIP. Its SHA-256 is pinned in [wrapper properties](../.mvn/wrapper/maven-wrapper.properties). The Apache Wrapper 3.3.4 `only-script` archive had no SHA-512 sidecar (HTTP 404). Its published SHA-1 matched. The locally computed archive SHA-256 was `6cb584c2bc907b849a0b931d8266d3ff3214cdd3127115ed4f49fb7176413d36`. The two scripts retain their Apache license headers. JUnit and Platform POMs declare EPL-2.0, OpenTest4J and API Guardian declare Apache-2.0.
+
+**Limits.** These runs used the Windows wrapper. The standalone tests do not establish Quarkus integration compatibility, service startup, runtime headroom, application coverage or full dependency and plugin license or vulnerability review. No distribution approval is implied. AT-01–24 and N-01–08 remain NOT_RUN.
+
+**P02 review · CONDITIONAL GO.** The developer approved this build foundation and accepted the documented limitations. D02 remains IN_PROGRESS. Outstanding checks include a fresh checkout with an empty cache, non-Windows wrapper execution, independent verification of the wrapper archive against a stronger published digest or signature, and SBOM generation. The build enforces Java 21, while the Temurin vendor and patch were observed locally. The classpath test checks one Quarkus marker. Broader module isolation and the remaining D02 deliverables still need verification.
+
+## Day 1 observations
 
 **17 December 2026 · Personal project owner decisions (R01–R02).** These decisions update the earlier host, download and Docker eligibility notes below. The owner signed off on Day 1 scope, architecture and the local documentation checkpoint at 22:54 IST. Day 2 remains unstarted.
 
