@@ -2,7 +2,7 @@
 
 [Master schedule](SPEC.md) §§10–12 · One developer · 100 estimated hours · 15 calendar days · P0 only
 
-**D01 is in review. D02–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
+**D01 is administratively closed. D02–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
 
 ## Charter and delivery rules
 
@@ -47,6 +47,6 @@ P1 after all P0 gates covers optional PDF, additional fixture pairs, visualizati
 
 ## Day 1 closeout
 
-The [implementation status report](reports/day-1-implementation-status.md) describes the pre-fix working tree. The [observations and validation log](known-limitations.md) records the follow-up and open decisions. The Day 1 work is preserved on the local ticket branch. Human review remains pending. D13 measures N-01–07. D15 also requires N-08, including the release decision. All product evidence is pending. D02 starts only on explicit developer initiation.
+17 December 2026 · The [Day 1 report](reports/day-1-implementation-status.md) records the owner’s sign-off on scope, architecture and the local documentation checkpoint. The [observations and validation log](known-limitations.md) records the follow-up and remaining validation gaps. D13 measures N-01–07. D15 also requires N-08, including the release decision. All product evidence is pending. D02 starts only on explicit developer initiation.
 
 16 December 2026 · [Workstation update](known-limitations.md#windows-workstation-update--16-december-2026). Java and npm match ADR-002. WSL and Docker Desktop are installed. R01 remains open for a restart and live Docker engine verification. D02 remains unstarted.
