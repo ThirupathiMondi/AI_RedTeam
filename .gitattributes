@@ -1,5 +1,10 @@
 *.md text eol=lf
 *.py text eol=lf
+/mvnw text eol=lf
+/mvnw.cmd text eol=crlf
+*.java text eol=lf
+pom.xml text eol=lf
+/.mvn/wrapper/maven-wrapper.properties text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
 docs/reports/results/**/*.txt text eol=lf

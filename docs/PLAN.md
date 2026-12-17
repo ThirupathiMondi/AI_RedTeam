@@ -2,7 +2,7 @@
 
 [Master schedule](SPEC.md) §§10–12 · One developer · 100 estimated hours · 15 calendar days · P0 only
 
-**D01 is administratively closed. D02–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
+**D01 is administratively closed. D02 is IN_PROGRESS. D03–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
 
 ## Charter and delivery rules
 
@@ -50,3 +50,7 @@ P1 after all P0 gates covers optional PDF, additional fixture pairs, visualizati
 17 December 2026 · The [Day 1 report](reports/day-1-implementation-status.md) records the owner’s sign-off on scope, architecture and the local documentation checkpoint. The [observations and validation log](known-limitations.md) records the follow-up and remaining validation gaps. D13 measures N-01–07. D15 also requires N-08, including the release decision. All product evidence is pending. D02 starts only on explicit developer initiation.
 
 16 December 2026 · [Workstation update](known-limitations.md#windows-workstation-update--16-december-2026). Java and npm match ADR-002. WSL and Docker Desktop are installed. R01 remains open for a restart and live Docker engine verification. D02 remains unstarted.
+
+## Day 2 progress
+
+17 December 2026 · The [Java build baseline](known-limitations.md#day-2-java-build-baseline) passed repeated clean builds and three standalone JUnit 5 tests. Both negative checks failed as expected. The README covers this build only. The rest of D02, including application startup and integration evidence, remains open. All 32 application checks remain NOT_RUN.
