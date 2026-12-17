@@ -1,5 +1,15 @@
 # Day 1 observations and open gates
 
+**17 December 2026 · Personal project owner decisions (R01–R02).** These decisions update the earlier host, download and Docker eligibility notes below. The owner signed off on Day 1 scope, architecture and the local documentation checkpoint at 22:54 IST. Day 2 remains unstarted.
+
+- **Host.** The owner accepts the existing MSI workstation with 8 GB of installed RAM for this personal project. SPEC §1.2 used 16 GB as a planning assumption. Runtime headroom remains unmeasured.
+- **Dependencies.** The owner permits downloads of required dependencies from official or trusted upstream sources for authorized work. This permission neither directs a download now nor authorizes sending project data.
+- **Docker Desktop.** The owner confirmed personal, local use. The prior review of [Docker’s Desktop license terms](https://docs.docker.com/subscription-billing/desktop-license/) found that no paid subscription is needed for this use under the agreement. This decision does not cover redistribution or approve dependency licenses.
+
+**Working rule for this review.** Use only synthetic, non-confidential evidence. Exclude credentials, secrets, real customer or employer data and unnecessary personal identifiers from logs and external chats. This precaution does not establish formal data-policy approval.
+
+**17 December 2026 · 22:45:25 IST · R01 Docker connectivity.** The read-only query `docker version --format '{{.Server.Version}}'` passed (exit 0) on an approved retry after the sandbox denied pipe access. Docker Server reported 29.10.2 and `docker compose version --short` reported 5.8.1. No workloads were started. This confirms local engine connectivity at that time only. Docker entitlement, runtime validation and resource headroom remain open.
+
 **16 December 2026 · Day 1 infrastructure follow-up · Windows restart required**
 
 The [risk register](risks.md) assigns ownership and closure evidence. The [stack ADR](adr/ADR-002.md) distinguishes published versions from local tools.

@@ -1,6 +1,6 @@
 # AI RedTeam
 
-Day 1 · 15 December 2026 · Requirements and architecture under review
+Day 1 · 17 December 2026 · Administrative review closed. Day 2 has not started.
 
 AI RedTeam is a planned local security assurance MVP for a synthetic order and approval application. The demonstration will compare deterministic checks with AI-assisted review and follow one finding through a human-reviewed fix and an independently verified rerun.
 

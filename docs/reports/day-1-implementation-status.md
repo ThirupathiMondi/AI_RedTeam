@@ -1,5 +1,15 @@
 # AI RedTeam · Day 1 implementation status
 
+## Administrative closeout · 17 December 2026
+
+**D01 closed at 22:54 IST.** The P06 review resolved D1-02 through D1-06. After reviewing the remaining items, the project owner replied “Everything is approved.” This signs off the documented Day 1 scope and architecture, formally closes Day 1 and approves the local documentation checkpoint on `thiru` based on `8d4ae9d`. The five separate untracked files are outside the checkpoint.
+
+The approval grants no authority to implement or execute capabilities. D02 remains NOT_STARTED. All 32 application checks (AT-01–24 and N-01–08) remain NOT_RUN. Runtime headroom, dependency license review, JUnit 5 compatibility and product validation remain outstanding. See the [owner decisions and workstation evidence](../known-limitations.md) and [stack decision](../adr/ADR-002.md).
+
+## Historical review · 15 December 2026
+
+The following report preserves the original snapshot. The administrative closeout above supersedes its gate decision.
+
 **Review date** 15 December 2026, India Standard Time · **Ticket assessed** D01 · **Next planned ticket** D02
 
 **Branch** `thiru` · **HEAD** `d6b2a961c289074aa662f7769e3e5378c25e5c98` · **Day 1 gate** PARTIAL
