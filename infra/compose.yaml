@@ -1,0 +1,61 @@
+services:
+  db:
+    # PostgreSQL 17.12, Linux amd64.
+    image: postgres:17.12@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66
+    platform: linux/amd64
+    networks: [data]
+    environment:
+      POSTGRES_DB: assurance
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [admin_password, db_password]
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-owner.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "assurance"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migration:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: migration
+      network: none
+    platform: linux/amd64
+    profiles: [migration]
+    networks: [data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: worker
+      network: none
+    platform: linux/amd64
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 80
+    mem_limit: 128m
+
+networks:
+  data:
+    internal: true
+volumes:
+  data:
+secrets:
+  db_password:
+    environment: D02_DB_PASSWORD
+  admin_password:
+    environment: D02_ADMIN_PASSWORD

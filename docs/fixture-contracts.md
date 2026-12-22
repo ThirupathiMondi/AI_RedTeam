@@ -1,8 +1,10 @@
 # Local fixture contract v1
 
-**Design only · owner review and implementation pending** · SPEC §§5–6, 9 · D03, D06–09
+**Inventory approved · implementation and execution approval pending** · SPEC §§5–6, 9 · D03, D06–09
 
 ## Inventory and authority
+
+22 December 2026 · D2-03 / R07 · The project owner explicitly approved the synthetic `orders-local` inventory below in the Day 2 correction conversation. This covers the public catalog, a buyer's own order, decisions by the assigned approver, exclusion of unknown resources and the one-approval invariant within the isolated local boundary. No build, check execution, account grant, dispatch or start of D03 was approved. A changed inventory requires fresh owner review.
 
 The only proposed active fixture is `orders-local`, a synthetic order and approval application. The owner sets the profile outside the assessment UI. No live payments, third-party CAPTCHA, real identities or production connectivity. The catalog is compiled and versioned. A manifest supplies declarations only. No method to execute imported examples, URLs or scripts exists in this design.
 

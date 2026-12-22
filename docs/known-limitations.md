@@ -1,5 +1,54 @@
 # Observations and open gates
 
+## Day 2 corrections · 22 December 2026
+
+The [resolution report](reports/day-02-defect-resolution.md) supersedes the defect status below. The integrated revision `95485da21e585ce360af7dfd3644748d6eff11d3` passed two offline builds and disposable integration. The owner approved the Day 2 candidate for a branch push and explicitly excluded merging. The separate inventory approval grants no execution authority.
+
+The resolved Compose policy is tied to the reviewed 5.8.1 model. Review unexpected defaults before updating it. The worker remains idle. The backend reports process health only. Maven packaging checks file presence and the full test lifecycle verifies freshness. V2 will reject existing whitespace-only labels. A populated historical upgrade was not exercised. Cleanup is best effort on host or engine failure. Test image tags may remain. Fresh installation, complete supply-chain and license review, sustained capacity, application audit roles, active isolation and all 32 product checks remain open.
+
+## Day 2 independent investigation
+
+22 December 2026 · The [QA report](reports/day-02-defect-investigation.md) records two offline builds, live private PostgreSQL restart and persistence checks, loopback browser checks and negative diagnostics. The verifier needs a pre-start isolation policy check. Malformed health responses, missing UI packaging, exceptional cleanup, contract-test sensitivity and whitespace-only audit labels need correction. The investigation also found retained project image tags. The reviewed files still lack an integrated commit, final human disposition and approved fixture inventory. No production sources, acceptance verdicts or scope changed.
+
+## Day 2 integrated verification
+
+18 December 2026 · Local changes based on `cf9bc04`, pending review. Windows, 8 GB installed RAM, PowerShell 7.6.9, Temurin 21.0.13.1+2, Maven 3.9.16, Node 26.13.1, npm 11.20.0, Docker Engine 29.10.2, Compose 5.8.1, Linux amd64. These results supersede the earlier partial Day 2 counts.
+
+| Command from repository root | Observed result |
+|---|---|
+| `pwsh -NoProfile -File scripts/build-day2.ps1` | Exit 0. Locked install, lint, type check and production UI build passed. Maven clean verification took 25.806 s with 4 unit and 3 integration tests passing. Packaged backend through all three responses took 2.302 s |
+| `pwsh -NoProfile -File scripts/build-day2.ps1 -Offline` | Exit 0 with populated caches. Same frontend checks, 7/7 Java tests passed, Maven 23.348 s and backend through health responses 1.863 s. Both builds verified that the worker JAR contains only IdleWorker and depends on java.base |
+| `pwsh -NoProfile -File scripts/verify-day2.ps1` | Exit 0. A fresh project reached backend health in 24.518 s including database creation, migration and restart, after image build. Three Playwright tests passed in 3.9 s. An earlier run before the additional negative checks also passed in 24.110 s plus 3.4 s for browser tests |
+
+**Database.** On the private Compose network, the public schema initially contained zero tables. PostgreSQL 17.12, pgJDBC 42.7.14 and Flyway 12.0.0 applied and validated [V1](../backend/migration/src/main/resources/db/migration/V1__audit_event.sql) with a non-superuser role. Invalid audit metadata was rejected. The database identity survived restart, the V1 checksum validated again and zero migrations reapplied. The disposable session removes only its own containers and volume. This verifies the initial schema and restart, not backup or recovery.
+
+**Isolation and UI.** The database had one internal network and zero published ports. The non-root worker stayed idle with a read-only root, no network, no mounts, no published ports and all capabilities dropped. Unexpected arguments produced exit 2. No dispatch exists. Windows reported one listener for the packaged process on 127.0.0.1:8080. Playwright 1.66.0 used installed Chrome 158.0.8127.108. The live page showed all three health results and passed keyboard focus and narrow viewport checks. The invalid-response and HTTP 503 cases used explicit browser response substitutions, and refresh recovered against the live backend. The page makes no claim about database or worker status.
+
+**Build inputs.** The [Compose configuration](../infra/compose.yaml) pins the PostgreSQL Linux amd64 manifest and the [Dockerfile](../infra/Dockerfile) pins Temurin 21.0.13.1+2 for the two Java images. The [npm lock](../frontend/package-lock.json) contains 169 registry entries with integrity fields. This Windows install selected 143 packages. The [OpenAPI skeleton](api-contract.yaml) reserves /api/v1 and documents the three existing health routes. The contract test checks the local structure and references only.
+
+**Issues observed.** The first Temurin tag lookup failed, then the official exact patch tag and platform digest were verified. An early lint invocation preceded creation of the browser test directory and failed. Both final lint runs passed. Compose rejected an environment-backed secret on the read-only migration service. The corrected one-shot migrator reads the per-session password from standard input and retains the read-only filesystem. A Playwright console color warning had no effect on the results.
+
+**Scope.** Quarkus serves the built UI and API directly on Windows. Compose runs PostgreSQL, the transient migration job and the idle worker. There is no runtime database-backed business API in D02. No fixtures, active checks or external model calls ran. The timings are local smoke observations with cached dependencies, not full N-01 or D04 evidence. Remaining limitations include full dependency and license review, scanning, SBOM, fresh-machine reproducibility, non-Windows verification, sustained resource use, broader coverage and later isolation tests. No release approval is implied.
+
+## Day 2 backend bootstrap
+
+18 December 2026 · Windows, Temurin 21.0.13.1+2, Maven 3.9.16, working tree based on `cf9bc04`. The [runtime](../backend/runtime/pom.xml) uses the Quarkus 3.40.2.1 BOM and matching Maven plugin. The [JUnit 5 harness](../backend/pom.xml) depends on the runtime POM for build order only. It excludes transitive runtime dependencies and starts the packaged JAR in a child JVM. The original three baseline tests are unchanged. Both Surefire and Failsafe 3.5.4 require nonzero test discovery in the harness. The runtime module packages the service and has no in-process test suite.
+
+| Command from the repository root | Observed result |
+|---|---|
+| `.\mvnw.cmd -B -ntp -C "-Dquarkus.analytics.disabled=true" clean package` | First package succeeded with three baseline tests |
+| `.\mvnw.cmd -B -ntp -C "-Dquarkus.analytics.disabled=true" clean verify` | Initial online verification passed three baseline and two integration tests. A separate classpath test was then added |
+| `.\mvnw.cmd -o -B -ntp -C "-Dquarkus.analytics.disabled=true" org.apache.maven.plugins:maven-dependency-plugin:3.9.0:tree` | Vert.x HTTP, SmallRye Health and JSON logging extensions at 3.40.2.1. Harness uses Jupiter 5.14.4, Platform 1.14.4 and test-only Jackson Databind 2.21.8. No JUnit 6 in the resolved project trees |
+| `.\mvnw.cmd -o -B -ntp -C "-Dquarkus.analytics.disabled=true" clean verify` | Three baseline and three integration tests passed. Build analytics are now disabled in `.mvn/jvm.config` |
+| `.\mvnw.cmd -o -B -ntp -C "-Dsurefire.excludes=**/*Test.java" test` | Expected exit 1 from Surefire, “No tests were executed!” |
+| `.\mvnw.cmd -o -B -ntp -C "-Dfailsafe.excludes=**/*IT.java" verify` | Expected exit 1 from Failsafe, “No tests were executed!” |
+| `.\mvnw.cmd -o -B -ntp -C clean verify` (twice) | Both passed 6/6 with no failures, errors or skips. Maven times were 21.851 s and 20.452 s. Child launch through all three responses took 2.282 s and 2.191 s respectively |
+| `java -jar backend/runtime/target/quarkus-app/quarkus-run.jar` | Separate default-port check with a minimal environment. Windows reported one TCP listener for the process at `127.0.0.1:8080`. All three routes returned HTTP 200 and JSON status `UP`. The child stopped and released the port |
+
+**Evidence scope.** [BackendHealthIT](../backend/src/test/java/local/airedteam/BackendHealthIT.java) uses an ephemeral loopback port, checks the combined, live and ready responses and rejects an override to `127.0.0.2` before listening. It parses JSON console records on both paths, checks required fields and rejects selected metadata, exception fields and a synthetic configuration marker. This does not prove redaction for future application messages. Health reflects the current process only. No database, containers, worker, fixtures or external services participated.
+
+**Remaining gaps.** The packaged dependency list had 100 entries and no JUnit match. Local POM and parent license metadata were inspected. Full plugin and transitive review, scanning, SBOM, fresh-cache and non-Windows runs, wrapper provenance, coverage, full-stack startup and resource headroom remain open. No distribution approval or application acceptance is inferred. AT-01–24 and N-01–08 remain NOT_RUN.
+
 ## Day 2 Java build baseline
 
 17 December 2026 · Windows, Temurin 21.0.13.1+2, working tree based on `23b3c70`. Only the parent and test-only backend module participated. No production code, services or containers ran.

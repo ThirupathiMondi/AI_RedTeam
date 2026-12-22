@@ -1,0 +1,4 @@
+**
+!worker/target/worker.jar
+!backend/migration/target/classes/**
+!backend/migration/target/dependency/*.jar

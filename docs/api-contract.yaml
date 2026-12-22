@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: AI RedTeam local control plane
+  version: 1.0.0
+  description: The v1 application namespace is reserved. D02 exposes only operational health routes at the root.
+servers:
+  - url: /api/v1
+paths:
+  /q/health:
+    servers: [{url: /}]
+    get:
+      operationId: overallHealth
+      responses:
+        '200': {$ref: '#/components/responses/Healthy'}
+        '503': {$ref: '#/components/responses/Unhealthy'}
+  /q/health/live:
+    servers: [{url: /}]
+    get:
+      operationId: liveness
+      responses:
+        '200': {$ref: '#/components/responses/Healthy'}
+        '503': {$ref: '#/components/responses/Unhealthy'}
+  /q/health/ready:
+    servers: [{url: /}]
+    get:
+      operationId: readiness
+      responses:
+        '200': {$ref: '#/components/responses/Healthy'}
+        '503': {$ref: '#/components/responses/Unhealthy'}
+components:
+  responses:
+    Healthy:
+      description: The requested backend check is up.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Health'}
+    Unhealthy:
+      description: At least one requested check is down.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Health'}
+  schemas:
+    Health:
+      type: object
+      required: [status, checks]
+      properties:
+        status:
+          type: string
+          enum: [UP, DOWN]
+        checks:
+          type: array
+          items:
+            type: object
+            required: [name, status]
+            properties:
+              name: {type: string}
+              status: {type: string, enum: [UP, DOWN]}
+              data: {type: object}

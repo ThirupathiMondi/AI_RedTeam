@@ -2,7 +2,7 @@
 
 [Specification](SPEC.md) §§6–12 · [Traceability](traceability.md) · [Fixture definitions](fixture-contracts.md) · [Threat cases](threat-model.md)
 
-**No implementation tests have run.** Day is the first scheduled gate. Repeat after relevant changes and on D15. Record command or manual steps, commit, host, build hash, seed, policy and catalog versions, mode, actor role, UTC start/end, expected and actual result, status, sanitized evidence ID/digest and reviewer. A planned case has no actual result. Use PASS, FAIL, BLOCKED or NOT_RUN and explain gaps. A missing prerequisite cannot produce PASS.
+**All 32 application acceptance checks remain NOT_RUN.** The [D02 build and integration checks](known-limitations.md#day-2-integrated-verification) verify the scaffold separately. Day is the first scheduled gate. Repeat after relevant changes and on D15. Record command or manual steps, commit, host, build hash, seed, policy and catalog versions, mode, actor role, UTC start/end, expected and actual result, status, sanitized evidence ID/digest and reviewer. A planned case has no actual result. Use PASS, FAIL, BLOCKED or NOT_RUN and explain gaps. A missing prerequisite cannot produce PASS.
 
 ## Functional acceptance
 

@@ -23,6 +23,8 @@ Likelihood and impact are planning judgments. H means high, M medium and L low. 
 
 ## Working assumptions and approval boundaries
 
+22 December 2026 · R07 inventory decision recorded in the [fixture contract](fixture-contracts.md#inventory-and-authority). Only the synthetic inventory was approved. Fixture implementation, reviewed builds, corpus labels, independent oracle checks, repeatable resets and execution authority remain separate gates.
+
 - The written local-only charter governs planning. No individual target, fixture build, role grant, model, external provider, data transfer or release has been authorized by this document.
 - One Java developer has 6–8 focused hours on typical days. The 16 GB target is a planning assumption. Actual host findings override assumptions. An unavailable runtime or host can leave a gate incomplete.
 - Synthetic fixtures and a human owner/reviewer will be available by the named gates. Personal subscriptions are development tools only. No paid runtime service is necessary for deterministic execution.

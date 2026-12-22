@@ -2,7 +2,7 @@
 
 [Master schedule](SPEC.md) §§10–12 · One developer · 100 estimated hours · 15 calendar days · P0 only
 
-**D01 is administratively closed. D02 is IN_PROGRESS. D03–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
+**D01 is administratively closed. D02 is approved and unmerged. D03–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
 
 ## Charter and delivery rules
 
@@ -54,3 +54,13 @@ P1 after all P0 gates covers optional PDF, additional fixture pairs, visualizati
 ## Day 2 progress
 
 17 December 2026 · The [Java build baseline](known-limitations.md#day-2-java-build-baseline) passed repeated clean builds and three standalone JUnit 5 tests. Both negative checks failed as expected. The README covers this build only. The rest of D02, including application startup and integration evidence, remains open. All 32 application checks remain NOT_RUN.
+
+18 December 2026 · The [Quarkus bootstrap](known-limitations.md#day-2-backend-bootstrap) passed two clean builds with three baseline and three packaged integration tests per run. The backend serves health checks on loopback and emits JSON logs.
+
+18 December 2026 · **D02 implementation complete, pending human review.** The [integrated run](known-limitations.md#day-2-integrated-verification) verified the versioned API skeleton, locked UI build, private PostgreSQL migration and restart, loopback health and UI, isolated idle worker and [documented setup](../README.md#build-and-verify-day-2). Two clean builds each passed seven Java tests. All three browser checks passed. The 32 product acceptance checks remain NOT_RUN. No D03 work or approval is implied.
+
+22 December 2026 · **D02 remains IN_REVIEW.** The [independent investigation](reports/day-02-defect-investigation.md) reproduced all seven local scaffold checks. D03 entry remains blocked by the incomplete Git handoff, missing revision-linked human disposition, pending fixture owner inventory and missing automated isolation check before startup. No product acceptance status changed.
+
+22 December 2026 · **Correction update, D02 IN_REVIEW.** The [resolution record](reports/day-02-defect-resolution.md) supersedes the investigation's blocker list. The integrated candidate `95485da21e585ce360af7dfd3644748d6eff11d3` passed two clean offline builds, the session regressions and live integration. The owner approved the [inventory only](fixture-contracts.md#inventory-and-authority). D2-02 still needs human disposition of the tested revision. Human merge and explicit D03 initiation remain pending. No dispatch or product acceptance is implied.
+
+22 December 2026 · **Owner approval recorded.** The [D2-02 decision](reports/day-02-defect-resolution.md) approves the tested Day 2 candidate for a GitHub branch push only. The owner instructed that the branch remain unmerged. D03 has not started.
