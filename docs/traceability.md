@@ -72,3 +72,15 @@ Working tree based on `cf9bc04`. [Integrated verification](known-limitations.md#
 | RN-19 · FR-19 | [D02 gate](PLAN.md#day-2-progress) links the measured run to this implementation | Release reconciliation and all 32 AT and N outcomes remain pending |
 
 22 December 2026 · [D02 investigation](reports/day-02-defect-investigation.md) on the fingerprinted working files based on `cf9bc04`. RN-16 covers the repeated offline builds, health, browser, database restart and persistence observations. RN-18 covers worker packaging and idle isolation. FR-15 preflight enforcement and RN-19 integrated revision and human review remain open. These engineering checks leave all 32 AT and N statuses unchanged.
+
+## D02 correction evidence · 22 December 2026
+
+Tested commit `95485da21e585ce360af7dfd3644748d6eff11d3`. The [resolution log](reports/day-02-defect-resolution.md#execution-record) records commands, outcomes, recovered failures and artifact digests. These are scaffold checks only. No AT or supplemental gate verdict changed.
+
+| Release references | Correction and evidence | Remaining boundary |
+|---|---|---|
+| RN-01/04/07/13 · FR-01/04/07/13 | D2-03 · [Owner inventory decision](fixture-contracts.md#inventory-and-authority) compared with the four declared resources and invariant | No fixture implementation, execution or corpus approval |
+| RN-15/18 · FR-15/18, N-03/05 | D2-04 · [Policy](../scripts/day2-session.ps1) checked before build, 17 denials in [session tests](../scripts/test-day2-session.ps1), actual idle isolation verified | Active denials remain D04 |
+| RN-16/18 · FR-16/18, N-01/05 | D2-05/06/13 · [Bundle inputs](../backend/src/test/java/local/airedteam/UiBundleTest.java), packaged assets, health contract, two expected mutation failures, 12 browser checks | No dashboard workload or business API |
+| RN-16 · FR-16, N-04 | D2-11/17 · 12 cleanup cases, real session teardown, [V2](../backend/migration/src/main/resources/db/migration/V2__audit_event_nonblank.sql) validated before and after restart | No populated upgrade, authorization or restore claim |
+| RN-19 · FR-19, N-08 | D2-01/02 · Local Git inventory, clean clone, two builds and live verification tied to the tested commit | Human review and merge pending |

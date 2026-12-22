@@ -1,5 +1,11 @@
 # Observations and open gates
 
+## Day 2 corrections · 22 December 2026
+
+The [resolution report](reports/day-02-defect-resolution.md) supersedes the defect status below. The integrated revision `95485da21e585ce360af7dfd3644748d6eff11d3` passed two offline builds and disposable integration. The owner approved the inventory only. D2-02 still requires human disposition and merge remains human-owned.
+
+The resolved Compose policy is tied to the reviewed 5.8.1 model. Review unexpected defaults before updating it. The worker remains idle. The backend reports process health only. Maven packaging checks file presence and the full test lifecycle verifies freshness. V2 will reject existing whitespace-only labels. A populated historical upgrade was not exercised. Cleanup is best effort on host or engine failure. Test image tags may remain. Fresh installation, complete supply-chain and license review, sustained capacity, application audit roles, active isolation and all 32 product checks remain open.
+
 ## Day 2 independent investigation
 
 22 December 2026 · The [QA report](reports/day-02-defect-investigation.md) records two offline builds, live private PostgreSQL restart and persistence checks, loopback browser checks and negative diagnostics. The verifier needs a pre-start isolation policy check. Malformed health responses, missing UI packaging, exceptional cleanup, contract-test sensitivity and whitespace-only audit labels need correction. The investigation also found retained project image tags. The reviewed files still lack an integrated commit, final human disposition and approved fixture inventory. No production sources, acceptance verdicts or scope changed.
