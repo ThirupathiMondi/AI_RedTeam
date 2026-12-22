@@ -46,9 +46,33 @@
       <resource>
         <directory>../../frontend/dist</directory>
         <targetPath>META-INF/resources</targetPath>
+        <excludes>
+          <exclude>.build-inputs.json</exclude>
+        </excludes>
       </resource>
     </resources>
     <plugins>
+      <plugin>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>require-built-ui</id>
+            <phase>prepare-package</phase>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <requireFilesExist>
+                  <message>Build the current UI with scripts/build-day2.ps1 before packaging.</message>
+                  <files>
+                    <file>${project.basedir}/../../frontend/dist/index.html</file>
+                    <file>${project.basedir}/../../frontend/dist/.build-inputs.json</file>
+                  </files>
+                </requireFilesExist>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <groupId>io.quarkus.platform</groupId>
         <artifactId>quarkus-maven-plugin</artifactId>

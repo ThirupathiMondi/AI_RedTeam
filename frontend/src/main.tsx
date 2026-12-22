@@ -10,17 +10,28 @@ const checks = [
 ] as const
 type Status = 'Up' | 'Down' | 'Unknown'
 
+function isObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+function isHealthCheck(value: unknown): value is { name: string; status: 'UP' | 'DOWN' } {
+  return isObject(value) && typeof value.name === 'string'
+    && (value.status === 'UP' || value.status === 'DOWN')
+    && (!('data' in value) || isObject(value.data))
+}
+
 async function readHealth(path: typeof checks[number][1], signal: AbortSignal): Promise<Status> {
   try {
     const response = await fetch(path, {
       signal, redirect: 'error', credentials: 'omit', cache: 'no-store', mode: 'same-origin',
     })
-    if (!response.headers.get('content-type')?.includes('json')) return 'Unknown'
+    const mediaType = response.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase()
+    if (mediaType !== 'application/json') return 'Unknown'
     const body: unknown = await response.json()
-    if (body && typeof body === 'object' && 'status' in body) {
-      if (response.status === 200 && body.status === 'UP') return 'Up'
-      if (response.status === 503 && body.status === 'DOWN') return 'Down'
-    }
+    if (!isObject(body) || !Array.isArray(body.checks) || !body.checks.every(isHealthCheck)) return 'Unknown'
+    const hasFailure = body.checks.some(check => check.status === 'DOWN')
+    if (response.status === 200 && body.status === 'UP' && !hasFailure) return 'Up'
+    if (response.status === 503 && body.status === 'DOWN' && hasFailure) return 'Down'
   } catch {
     // Never display untrusted exception or response text.
   }

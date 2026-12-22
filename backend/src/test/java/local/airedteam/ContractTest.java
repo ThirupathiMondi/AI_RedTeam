@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
+import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Set;
@@ -29,6 +30,28 @@ class ContractTest {
                         api.at(ref.substring(1)).at("/content/application~1json/schema/$ref").asText());
             }
         }
-        assertEquals("object", api.at("/components/schemas/Health/type").asText());
+        var health = api.at("/components/schemas/Health");
+        assertEquals("object", health.path("type").asText());
+        assertPair(health.path("required"), "status", "checks");
+        assertStatus(health.at("/properties/status"));
+        var checks = health.at("/properties/checks");
+        assertEquals("array", checks.path("type").asText());
+        var item = checks.path("items");
+        assertEquals("object", item.path("type").asText());
+        assertPair(item.path("required"), "name", "status");
+        assertStatus(item.at("/properties/status"));
+        assertEquals("string", item.at("/properties/name/type").asText());
+        assertEquals("object", item.at("/properties/data/type").asText());
+    }
+
+    private static void assertStatus(JsonNode status) {
+        assertEquals("string", status.path("type").asText());
+        assertPair(status.path("enum"), "UP", "DOWN");
+    }
+
+    private static void assertPair(JsonNode values, String first, String second) {
+        assertTrue(values.isArray());
+        assertEquals(2, values.size());
+        assertEquals(Set.of(first, second), Set.of(values.get(0).asText(), values.get(1).asText()));
     }
 }

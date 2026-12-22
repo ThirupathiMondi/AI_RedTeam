@@ -1,5 +1,6 @@
 package local.airedteam;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -17,6 +18,7 @@ import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -31,7 +33,7 @@ class BackendHealthIT {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Path APP = Path.of("runtime/target/quarkus-app").toAbsolutePath();
     private static final String MARKER = "synthetic-config-marker";
-    private static final Pattern LISTENER = Pattern.compile("Listening on: http://127\\.0\\.0\\.1:(\\d+)$");
+    private static final Pattern LISTENER = Pattern.compile("Listening on:\\s+http://127\\.0\\.0\\.1:(\\d+)\\s*$");
     private static final Set<String> CHILD_ENV = Set.of("SYSTEMROOT", "TEMP", "TMP", "TMPDIR");
 
     @TempDir
@@ -60,17 +62,44 @@ class BackendHealthIT {
                 var request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(5)).GET().build();
                 var response = client.send(request, HttpResponse.BodyHandlers.ofString());
                 assertEquals(200, response.statusCode(), path);
-                assertTrue(response.headers().firstValue("Content-Type").orElse("").contains("json"));
+                assertEquals("application/json", response.headers().firstValue("Content-Type")
+                        .orElse("").split(";", 2)[0].strip().toLowerCase(Locale.ROOT));
                 var payload = parse(response.body());
                 assertEquals("UP", payload.path("status").asText(), path);
                 assertTrue(payload.path("checks").isArray());
+                for (var check : payload.path("checks")) {
+                    assertTrue(check.path("name").isTextual());
+                    assertEquals("UP", check.path("status").asText());
+                    assertTrue(!check.has("data") || check.path("data").isObject());
+                }
                 assertTrue(server.isAlive());
             }
             System.out.println("BOOT_MS=" + Duration.ofNanos(System.nanoTime() - start).toMillis());
+            verifyServedUi(client, boundPort);
         } finally {
             stop(server);
         }
         logs.get(5, TimeUnit.SECONDS);
+    }
+
+    private static void verifyServedUi(HttpClient client, int port) throws Exception {
+        Path dist = Path.of("../frontend/dist");
+        var html = Files.readString(dist.resolve("index.html"));
+        var refs = Pattern.compile("(?:src|href)=\"(/assets/[a-zA-Z0-9_.-]+)\"").matcher(html);
+        var paths = new HashSet<String>();
+        while (refs.find()) paths.add(refs.group(1));
+        assertTrue(paths.stream().anyMatch(p -> p.endsWith(".js")), "Missing application script");
+        assertTrue(paths.stream().anyMatch(p -> p.endsWith(".css")), "Missing stylesheet");
+        paths.add("/");
+        for (var path : paths) {
+            var file = dist.resolve(path.equals("/") ? "index.html" : path.substring(1));
+            assertTrue(Files.size(file) > 0);
+            var uri = URI.create("http://127.0.0.1:" + port + path);
+            var request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(5)).GET().build();
+            var response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+            assertEquals(200, response.statusCode(), path);
+            assertArrayEquals(Files.readAllBytes(file), response.body(), path);
+        }
     }
 
     @Test
