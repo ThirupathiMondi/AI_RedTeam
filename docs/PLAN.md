@@ -2,7 +2,7 @@
 
 [Master schedule](SPEC.md) §§10–12 · One developer · 100 estimated hours · 15 calendar days · P0 only
 
-**D01 is administratively closed. D02 is IN_REVIEW after local verification. D03–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
+**D01 is administratively closed. D02 is approved and unmerged. D03–D15 are NOT_STARTED.** The developer initiates each day. The table preserves the master estimates including the shorter final buffer day. Estimates include planning, integration, review and documentation. No elapsed work hours or future test outcomes are implied.
 
 ## Charter and delivery rules
 
@@ -62,3 +62,5 @@ P1 after all P0 gates covers optional PDF, additional fixture pairs, visualizati
 22 December 2026 · **D02 remains IN_REVIEW.** The [independent investigation](reports/day-02-defect-investigation.md) reproduced all seven local scaffold checks. D03 entry remains blocked by the incomplete Git handoff, missing revision-linked human disposition, pending fixture owner inventory and missing automated isolation check before startup. No product acceptance status changed.
 
 22 December 2026 · **Correction update, D02 IN_REVIEW.** The [resolution record](reports/day-02-defect-resolution.md) supersedes the investigation's blocker list. The integrated candidate `95485da21e585ce360af7dfd3644748d6eff11d3` passed two clean offline builds, the session regressions and live integration. The owner approved the [inventory only](fixture-contracts.md#inventory-and-authority). D2-02 still needs human disposition of the tested revision. Human merge and explicit D03 initiation remain pending. No dispatch or product acceptance is implied.
+
+22 December 2026 · **Owner approval recorded.** The [D2-02 decision](reports/day-02-defect-resolution.md) approves the tested Day 2 candidate for a GitHub branch push only. The owner instructed that the branch remain unmerged. D03 has not started.

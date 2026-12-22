@@ -1,6 +1,6 @@
 # AI RedTeam
 
-Day 2 is in review. The scaffold has no dispatch capability.
+The owner approved the [Day 2 candidate](docs/reports/day-02-defect-resolution.md) for branch publication. The scaffold has no dispatch capability.
 
 AI RedTeam is a planned local security assurance MVP for a synthetic order and approval application. The demonstration will compare deterministic checks with AI-assisted review and follow one finding through a human-reviewed fix and an independently verified rerun.
 

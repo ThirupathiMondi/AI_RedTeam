@@ -2,7 +2,7 @@
 
 ## Day 2 corrections · 22 December 2026
 
-The [resolution report](reports/day-02-defect-resolution.md) supersedes the defect status below. The integrated revision `95485da21e585ce360af7dfd3644748d6eff11d3` passed two offline builds and disposable integration. The owner approved the inventory only. D2-02 still requires human disposition and merge remains human-owned.
+The [resolution report](reports/day-02-defect-resolution.md) supersedes the defect status below. The integrated revision `95485da21e585ce360af7dfd3644748d6eff11d3` passed two offline builds and disposable integration. The owner approved the Day 2 candidate for a branch push and explicitly excluded merging. The separate inventory approval grants no execution authority.
 
 The resolved Compose policy is tied to the reviewed 5.8.1 model. Review unexpected defaults before updating it. The worker remains idle. The backend reports process health only. Maven packaging checks file presence and the full test lifecycle verifies freshness. V2 will reject existing whitespace-only labels. A populated historical upgrade was not exercised. Cleanup is best effort on host or engine failure. Test image tags may remain. Fresh installation, complete supply-chain and license review, sustained capacity, application audit roles, active isolation and all 32 product checks remain open.
 

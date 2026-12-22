@@ -2,7 +2,7 @@
 
 **22 December 2026 · Local correction branch `codex/d02-backend-bootstrap`**
 
-**Eight of nine approved items are fixed and verified. D2-02 is partially fixed.** The integrated source now has a reproducible Git revision with fresh test evidence. The remaining gate is human review and disposition of the tested candidate. No push, merge, fixture implementation, dispatch, provider use or Day 3 work occurred.
+**All nine approved items are fixed and verified.** The project owner approved the tested Day 2 candidate for publication on its GitHub branch and expressly excluded merging. The approval does not authorize fixture execution, provider use, release or Day 3 work.
 
 **Tested revision** `95485da21e585ce360af7dfd3644748d6eff11d3`. This report and the final progress notes follow that revision and do not change the tested implementation. The [investigation](day-02-defect-investigation.md) remains the historical record of failures. The [plan](../PLAN.md), [traceability](../traceability.md) and [limitations](../known-limitations.md) record the current gate.
 
@@ -16,11 +16,11 @@ The project owner approved D2-05, D2-06, D2-11, D2-13 and D2-17 in the Day 2 cor
 
 **Verification.** Added a checkout comparison to the investigation procedure below and ran the ordered build from fresh local clones. The corrected checkout has 66 tracked files. All Day 2 files matched the source bytes. One unrelated standalone CLI PowerShell file differed only by LF versus CRLF. The Git tree was clean. Reproduction assumes the documented Windows toolchain and populated caches. A human still controls merge.
 
-### D2-02 · PARTIALLY FIXED
+### D2-02 · FIXED AND VERIFIED
 
 **FR-16/18/19, RN-16/18/19.** The original successful run identified only a dirty base. This report binds the clean checkout, commands, outcomes, limitations and artifact digests to the full tested commit. Updated `docs/PLAN.md`, `docs/traceability.md`, `docs/known-limitations.md` and this file. Added checkout and evidence checks to this verification run, using the new tests below. The seven Day 2 engineering observations are supported by actual executions.
 
-**Human disposition pending.** The developer or owner must review the candidate and record their decision against the tested revision. The engineering agent cannot supply that human decision. A subsequent implementation change requires affected checks to be repeated.
+**Owner decision · 22 December 2026.** Following the resolution report at `f2b8dfc`, the project owner approved the Day 2 candidate tested at `95485da21e585ce360af7dfd3644748d6eff11d3` and requested a push to `codex/d02-backend-bootstrap` without merging. Only documentation changed after the tested revision. A subsequent implementation change requires affected checks to be repeated.
 
 ### D2-03 · FIXED AND VERIFIED
 
@@ -102,4 +102,4 @@ These digests identify local outputs only. Raw XML and test logs remain outside 
 - The first ordered offline build at `4eecf3e` failed despite valid assets. Enforcer's canonical-path comparison rejected parent-directory segments. Commit `95485da` resolves both paths from the Maven reactor root. The corrected revision rejected a missing UI, built twice successfully and passed integration. No test was disabled.
 - Fresh-machine setup, non-Windows builds, external scans, SBOM and restore were not run. D2-07 through D2-10, D2-12, D2-14 through D2-16 and D2-18 remain outside this correction scope. No approved deferral is inferred. Image tags and temporary local checkouts can remain. AT-01–24 and N-01–08 remain NOT_RUN. The seven scaffold checks do not confer product acceptance.
 
-**Next gate.** Human review of the tested commit and merge remain pending. D03 requires explicit developer initiation after the preceding gate.
+**Next gate.** The branch remains unmerged by owner instruction. D03 requires explicit developer initiation after the preceding gate.
