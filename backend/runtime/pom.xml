@@ -64,8 +64,8 @@
                 <requireFilesExist>
                   <message>Build the current UI with scripts/build-day2.ps1 before packaging.</message>
                   <files>
-                    <file>${project.basedir}/../../frontend/dist/index.html</file>
-                    <file>${project.basedir}/../../frontend/dist/.build-inputs.json</file>
+                    <file>${maven.multiModuleProjectDirectory}/frontend/dist/index.html</file>
+                    <file>${maven.multiModuleProjectDirectory}/frontend/dist/.build-inputs.json</file>
                   </files>
                 </requireFilesExist>
               </rules>
