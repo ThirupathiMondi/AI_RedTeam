@@ -1,6 +1,6 @@
 # AI RedTeam
 
-Day 2 implementation passed local verification on 18 December 2026 and is ready for review.
+Day 2 is in review. The scaffold has no dispatch capability.
 
 AI RedTeam is a planned local security assurance MVP for a synthetic order and approval application. The demonstration will compare deterministic checks with AI-assisted review and follow one finding through a human-reviewed fix and an independently verified rerun.
 
@@ -29,12 +29,13 @@ Use PowerShell 7.2+ from the repository root on Windows with Temurin 21.0.13.1+2
 
 ```powershell
 pwsh -NoProfile -File scripts/build-day2.ps1
+pwsh -NoProfile -File scripts/test-day2-session.ps1
 pwsh -NoProfile -File scripts/verify-day2.ps1
 ```
 
-The [build script](scripts/build-day2.ps1) installs from the lockfile, runs ESLint, type-checks and builds the UI, then runs Maven clean verification and checks the worker artifact. Add `-Offline` to repeat the build after the caches are populated. Expect four Surefire and three Failsafe tests. The Java reports are under `backend/target/surefire-reports/` and `backend/target/failsafe-reports/`.
+The [build script](scripts/build-day2.ps1) installs from the lockfile, runs ESLint, type-checks and builds the UI, then runs Maven clean verification and checks the worker artifact. Add `-Offline` to repeat the build after the caches are populated. Expect six Surefire and three Failsafe tests. The Java reports are under `backend/target/surefire-reports/` and `backend/target/failsafe-reports/`. Maven packaging requires the generated UI and its input manifest. Run the full build after any UI changes. Verification checks the manifest against current inputs and compares served assets with the bundle.
 
-The [verification script](scripts/verify-day2.ps1) creates a disposable Compose project with per-run credentials. It checks the empty database, V1 migration, restart, repeat validation, worker isolation and the packaged UI in headless Chrome. The database has no published port. The script stops its own processes and removes its disposable database volume on exit. Use `-KeepRunning` to inspect the UI before cleanup. See the [verification record](docs/known-limitations.md#day-2-integrated-verification).
+The [session tests](scripts/test-day2-session.ps1) use Compose configuration data and doubles for unsafe variants and cleanup failures. The [verifier](scripts/verify-day2.ps1) checks the resolved Compose 5.8.1 model against the [reviewed policy](scripts/day2-session.ps1) before building or launching services. Unexpected fields or version drift require review. It uses a disposable project with per-run credentials, a private database, V1 and V2 migrations, label constraints, restart, repeat validation, worker isolation and headless Chrome. It stops its processes and removes its test volume on exit. Local image tags can remain. Use `-KeepRunning` to inspect the UI before cleanup.
 
 ### View the UI without the disposable database and worker
 
