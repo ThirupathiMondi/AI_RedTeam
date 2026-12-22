@@ -1,0 +1,47 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f3f6f5; color: #152e36; font: 16px/1.5 system-ui, sans-serif }
+.wrap { width: min(91%, 940px); margin: auto }
+header { background: white; border-bottom: 1px solid #dce5e4 }
+.bar, .heading, .summary, button { display: flex; align-items: center; gap: 12px }
+.bar { height: 74px; font-size: 19px; letter-spacing: -.5px }
+.local { margin-left: auto; font: 13px ui-monospace, monospace; color: #526871 }
+main.wrap { margin-top: clamp(24px, 6vw, 68px) }
+.heading, .summary { justify-content: space-between }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(25px, 5vw, 38px); letter-spacing: -.04em; line-height: 1.2 }
+h2 { font-size: 19px; letter-spacing: -.025em }
+button { background: #106359; color: white; font: 600 14px system-ui; border: none; padding: 12px 18px; border-radius: 9px; cursor: pointer; gap: 8px }
+button:hover { background: #084a43 }
+button:disabled { opacity: .7; cursor: wait }
+button:focus-visible { outline: 3px solid #2976d3; outline-offset: 4px }
+.summary { margin: 26px 0; background: #163641; padding: 32px; border-radius: 16px; color: #fff }
+.summary h2 { font-size: clamp(21px, 4vw, 28px) }
+.summary p { color: #c7d8da; margin-top: 5px }
+.summary svg { color: #b5cbd1 }
+.summary.up svg { color: #75e2bf }
+.summary.unknown svg { color: #ffd48c }
+.summary.down svg { color: #ffb7a9 }
+.panel, .dialog { background: white; border: 1px solid #dce5e4; border-radius: 16px; box-shadow: 0 4px 10px #20363d06 }
+.panel .heading, .row { padding: 22px 28px }
+button.link { background: transparent; color: #106359; padding: 7px 0 }
+.link:hover { text-decoration: underline }
+.row { border-top: 1px solid #e5ebed; display: grid; grid-template-columns: 1fr 200px 100px; align-items: center; gap: 12px }
+p, footer, code { font-size: 14px; color: #546873 }
+.row p { margin-top: 3px }
+.badge { justify-self: end; font-size: 13px; font-weight: 650; border-radius: 30px; background: #eff3f5; padding: 5px 12px }
+.badge::before { content: ''; display: inline-block; border-radius: 50%; background: currentColor; width: 7px; height: 7px; margin-right: 7px }
+.badge.up { color: #086047; background: #def7ed }
+.badge.unknown { color: #784608; background: #fff0d1 }
+.badge.down { color: #a42e26; background: #feeae8 }
+footer { margin: 22px 0; text-align: center }
+.overlay { position: fixed; inset: 0; background: #0c263577 }
+.dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(90%, 420px); padding: 26px }
+.dialog p { margin: 14px 0 22px; font-size: 16px }
+@media (max-width: 740px) {
+  .row { grid-template-columns: 1fr auto; gap: 6px }
+  .row .badge { grid-column: 2; grid-row: 1 }
+  .panel .heading, .row, .summary { padding: 18px }
+  .summary svg { width: 20% }
+  .local { font-size: 11px }
+  button { padding: 11px }
+}

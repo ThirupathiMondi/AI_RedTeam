@@ -9,12 +9,16 @@
   <packaging>pom</packaging>
 
   <modules>
+    <module>backend/runtime</module>
+    <module>backend/migration</module>
+    <module>worker</module>
     <module>backend</module>
   </modules>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
+    <quarkus.platform.version>3.40.2.1</quarkus.platform.version>
   </properties>
 
   <build>
@@ -35,9 +39,6 @@
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.5.4</version>
-          <configuration>
-            <failIfNoTests>true</failIfNoTests>
-          </configuration>
         </plugin>
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>

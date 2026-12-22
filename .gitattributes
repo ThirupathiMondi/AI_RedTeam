@@ -5,6 +5,13 @@
 *.java text eol=lf
 pom.xml text eol=lf
 /.mvn/wrapper/maven-wrapper.properties text eol=lf
+/.mvn/jvm.config text eol=lf
+/backend/runtime/src/main/resources/application.properties text eol=lf
+/backend/migration/**/*.sql text eol=lf
+/docs/api-contract.yaml text eol=lf
+/frontend/** text=auto eol=lf
+/infra/** text=auto eol=lf
+/scripts/*.ps1 text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
 docs/reports/results/**/*.txt text eol=lf

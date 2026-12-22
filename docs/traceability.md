@@ -55,3 +55,20 @@ The [checker](../scripts/check_day1_docs.py) keeps minimum per-requirement test 
 ## D02 Java build · FR-16, FR-18 and N-05
 
 17 December 2026 · The [Maven parent](../pom.xml) enforces Java 21 and Maven 3.9.16. The [backend module](../backend/pom.xml) has test dependencies only. [BuildBaselineTest](../backend/src/test/java/local/airedteam/BuildBaselineTest.java) verifies the runtime, class file version and standalone Jupiter classpath. The [build results](known-limitations.md#day-2-java-build-baseline) support repeatability and test discovery. Product readiness, architecture enforcement, coverage and review evidence remain outstanding for RN-16 and RN-18.
+
+## D02 backend bootstrap · 18 December 2026
+
+- FR-16 / N-01 / RN-16. The [runtime settings](../backend/runtime/src/main/resources/application.properties) and [bind guard](../backend/runtime/src/main/java/local/airedteam/LoopbackOnly.java) restrict the backend listener and configure JSON logging. [BackendHealthIT](../backend/src/test/java/local/airedteam/BackendHealthIT.java) checks startup through three health responses, log fields and rejected configuration. [Timings](known-limitations.md#day-2-backend-bootstrap) are for the backend alone.
+- FR-18 / N-05 / RN-18. The [runtime module](../backend/runtime/pom.xml) owns the Quarkus BOM. The [test module](../backend/pom.xml) uses JUnit 5 in a separate JVM. The integration suite checks classpath separation and the packaged dependency list. Broader architecture, coverage and supply-chain evidence remain open. No AT or N result changed.
+
+## D02 release notes · 18 December 2026
+
+Working tree based on `cf9bc04`. [Integrated verification](known-limitations.md#day-2-integrated-verification) passed locally. Human review and merge are pending.
+
+| Release entry | Delivered evidence | Remaining boundary |
+|---|---|---|
+| RN-16 · FR-16 / N-01 | [Build](../scripts/build-day2.ps1) and [verification](../scripts/verify-day2.ps1) exercise startup, health, [UI](../frontend/src/main.tsx), [browser checks](../frontend/tests/health.spec.ts), migration, restart and cleanup | Health reflects the backend process. No recovery or performance acceptance claim |
+| RN-18 · FR-18 / N-05 | [Contract test](../backend/src/test/java/local/airedteam/ContractTest.java), [private infrastructure](../infra/compose.yaml), [migration job](../backend/migration/pom.xml) and [idle worker](../worker/src/main/java/local/airedteam/worker/IdleWorker.java) with artifact and isolation checks | No active dispatch or D04 assurance claim |
+| RN-19 · FR-19 | [D02 gate](PLAN.md#day-2-progress) links the measured run to this implementation | Release reconciliation and all 32 AT and N outcomes remain pending |
+
+22 December 2026 · [D02 investigation](reports/day-02-defect-investigation.md) on the fingerprinted working files based on `cf9bc04`. RN-16 covers the repeated offline builds, health, browser, database restart and persistence observations. RN-18 covers worker packaging and idle isolation. FR-15 preflight enforcement and RN-19 integrated revision and human review remain open. These engineering checks leave all 32 AT and N statuses unchanged.
