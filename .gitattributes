@@ -3,6 +3,7 @@
 /mvnw text eol=lf
 /mvnw.cmd text eol=crlf
 *.java text eol=lf
+/fixtures/src/test/resources/** text eol=lf
 pom.xml text eol=lf
 /.mvn/wrapper/maven-wrapper.properties text eol=lf
 /.mvn/jvm.config text eol=lf
