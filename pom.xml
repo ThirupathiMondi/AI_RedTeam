@@ -13,6 +13,7 @@
     <module>backend/migration</module>
     <module>worker</module>
     <module>backend</module>
+    <module>fixtures</module>
   </modules>
 
   <properties>
